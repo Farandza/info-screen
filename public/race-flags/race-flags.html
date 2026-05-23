@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Race Flags - Beachside Racetrack</title>
+    <link rel="stylesheet" href="race-flags.css" />
+  </head>
+  <body>
+    <button
+      class="fullscreen-btn"
+      onclick="toggleFullscreen()"
+      style="position: absolute; top: 10px; right: 10px"
+    >
+      ⛶ Fullscreen
+    </button>
+    <div class="text-overlay" id="textOverlay">WAITING</div>
+    <div class="flag-display" id="flagDisplay"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="race-flags.js"></script>
+  </body>
+</html>

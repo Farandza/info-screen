@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lap Line Tracker</title>
+    <link rel="stylesheet" href="lap-line-tracker.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏁 Lap Line Tracker</h1>
+            <div class="race-info">
+                <div class="status" id="connection-status">Connecting...</div>
+                <div class="race-status" id="race-status">No Active Race</div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div id="race-ended-message" class="race-ended-message" style="display: none;">
+                <h2>🏁 Race Session Ended</h2>
+                <p>All cars have returned to the pit lane. Waiting for next race...</p>
+            </div>
+
+            <div id="no-race-message" class="no-race-message">
+                <h2>⏳ Waiting for Race to Start</h2>
+                <p>No active race session. Stand by...</p>
+            </div>
+
+            <div id="lap-buttons-container" class="lap-buttons-container" style="display: none;">
+                <!-- Lap buttons will be dynamically generated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="lap-line-tracker.js"></script>
+</body>
+</html>

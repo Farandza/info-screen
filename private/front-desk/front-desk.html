@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front Desk - Race Management</title>
+    <link rel="stylesheet" href="front-desk.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏁 Front Desk - Race Management</h1>
+            <div class="status" id="connection-status">Connecting...</div>
+        </header>
+
+        <div class="content">
+            <section class="add-race-section">
+                <h2>Create New Race Session</h2>
+                <button id="add-race-btn" class="btn btn-primary">+ Add New Race Session</button>
+            </section>
+
+            <section class="races-section">
+                <h2>Upcoming Race Sessions</h2>
+                <div id="races-list" class="races-list">
+                    <!-- Race sessions will be dynamically added here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Add Driver Modal -->
+    <div id="add-driver-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Add Driver</h2>
+            <form id="add-driver-form">
+                <input type="hidden" id="modal-race-id">
+                <input type="hidden" id="modal-mode">
+                <input type="hidden" id="modal-original-name">
+                <div class="form-group">
+                    <label for="driver-name">Driver Name:</label>
+                    <input type="text" id="driver-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="car-number">Car Number:</label>
+                    <select id="car-number" required>
+                        <option value="">-- Select Car --</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" id="modal-submit-btn">Add Driver</button>
+            </form>
+            <div id="modal-error" class="error-message"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="front-desk.js"></script>
+</body>
+</html>

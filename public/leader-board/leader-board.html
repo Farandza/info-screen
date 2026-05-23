@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard - Beachside Racetrack</title>
+    <link rel="stylesheet" href="leader-board.css" />
+  </head>
+  <body>
+    <div class="header">
+      <button class="fullscreen-btn" onclick="toggleFullscreen()">
+        ⛶ Fullscreen
+      </button>
+      <h1>🏆 LEADERBOARD</h1>
+      <div class="timer" id="timer">00:00</div>
+      <div class="flag-status" id="flagStatus">Waiting for race...</div>
+    </div>
+
+    <div class="content">
+      <table class="leaderboard-table" id="leaderboard">
+        <thead>
+          <tr>
+            <th>Position</th>
+            <th>Car #</th>
+            <th>Driver</th>
+            <th>Laps</th>
+            <th>Fastest Lap</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr>
+            <td colspan="5" class="no-race">No active race</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="leader-board.js"></script>
+  </body>
+</html>

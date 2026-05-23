@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Control</title>
+    <link rel="stylesheet" href="race-control.css">
+</head>
+<body>
+    <h1>Race Control</h1>
+
+    <div class="content">
+        <!-- left side: race information -->
+        <div class="left">
+            <h2>Current Race</h2>
+            <div id="current-race-info">
+                <p>No race running</p>
+            </div>
+
+            <h2>Next Race</h2>
+            <div id="next-race-info">
+                <p>No race queued</p>
+            </div>
+
+            <div id="status-message"></div>
+        </div>
+
+        <!-- right side: controls -->
+        <div class="right">
+            <button id="start-btn" disabled>Start Race</button>
+
+            <h3>Race Mode</h3>
+            <button id="mode-safe-btn" disabled>🟢 Safe</button>
+            <button id="mode-hazard-btn" disabled>🟡 Hazard</button>
+            <button id="mode-danger-btn" disabled>🔴 Danger</button>
+            <button id="mode-finish-btn" disabled>🏁 Finish</button>
+
+            <button id="end-btn" disabled>End Race</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="race-control.js"></script>
+</body>
+</html>

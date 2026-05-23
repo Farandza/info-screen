@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: white;
+    padding: 15px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+h1 {
+    color: #333;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.race-info {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.status.connected {
+    background: #4caf50;
+    color: white;
+}
+
+.status.disconnected {
+    background: #f44336;
+    color: white;
+}
+
+.race-status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+    background: #ff9800;
+    color: white;
+}
+
+.race-status.active {
+    background: #4caf50;
+}
+
+.race-status.ended {
+    background: #9e9e9e;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.no-race-message,
+.race-ended-message {
+    text-align: center;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.no-race-message h2,
+.race-ended-message h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.no-race-message p,
+.race-ended-message p {
+    font-size: 1.3em;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.lap-buttons-container {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    gap: 15px;
+    padding: 10px;
+}
+
+/* Responsive grid - adapts to portrait/landscape */
+@media (orientation: portrait) {
+    .lap-buttons-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (orientation: landscape) {
+    .lap-buttons-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* For very small screens (phones in portrait) */
+@media (max-width: 480px) and (orientation: portrait) {
+    .lap-buttons-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.lap-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 4px solid white;
+    border-radius: 20px;
+    color: white;
+    font-size: 3em;
+    font-weight: bold;
+    padding: 40px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    position: relative;
+    overflow: hidden;
+}
+
+.lap-button:active {
+    transform: scale(0.95);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.lap-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.lap-button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+.lap-button:disabled {
+    background: linear-gradient(135deg, #9e9e9e 0%, #757575 100%);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.lap-button:disabled:active {
+    transform: none;
+}
+
+.car-label {
+    font-size: 0.4em;
+    opacity: 0.9;
+    margin-bottom: 5px;
+}
+
+.car-number {
+    font-size: 1.2em;
+    font-weight: 900;
+}
+
+.driver-name {
+    font-size: 0.35em;
+    opacity: 0.8;
+    margin-top: 8px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lap-count {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.4em;
+    font-weight: bold;
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .lap-button {
+        min-height: 150px;
+        font-size: 2.5em;
+    }
+}
+
+/* Small mobile adjustments */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.3em;
+    }
+    
+    .lap-button {
+        min-height: 140px;
+        font-size: 2.2em;
+        padding: 30px 20px;
+    }
+}

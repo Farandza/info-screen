@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Next Race - Beachside Racetrack</title>
+    <link rel="stylesheet" href="next-race.css" />
+  </head>
+  <body>
+    <div class="header">
+      <button class="fullscreen-btn" onclick="toggleFullscreen()">
+        ⛶ Fullscreen
+      </button>
+      <h1>📊 NEXT RACE</h1>
+      <div class="message" id="message">Coming up next...</div>
+    </div>
+
+    <div class="content">
+      <div class="drivers-list" id="driversList"></div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="next-race.js"></script>
+  </body>
+</html>

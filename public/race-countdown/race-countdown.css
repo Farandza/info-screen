@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.countdown-container {
+    text-align: center;
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    margin: 0 0 20px 0;
+    font-size: 2em;
+}
+
+#timer {
+    font-size: 6em;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #333;
+}
+
+#race-mode {
+    font-size: 1.5em;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-top: 20px;
+    background-color: #f0f0f0;
+    color: #666;
+}
+
+#race-mode.safe {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+#race-mode.hazard {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+#race-mode.danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+#race-mode.finish {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}

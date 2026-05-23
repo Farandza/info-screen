@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep keys private --- !not used currently!)
+.env
+
+# Data persistence file
+racetrack-data.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
